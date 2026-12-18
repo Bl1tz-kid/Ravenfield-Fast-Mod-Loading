@@ -9,6 +9,10 @@ Fast Mod Loading — <https://github.com/Bl1tz-kid/Ravenfield-Fast-Mod-Loading>
 
 [Download FastModLoading-1.0.0.zip](https://github.com/Bl1tz-kid/Ravenfield-Fast-Mod-Loading/releases/download/v1.0.0/FastModLoading-1.0.0.zip) · [BepInEx 5.4.23.6 for Windows x64](https://github.com/BepInEx/BepInEx/releases/download/v5.4.23.6/BepInEx_win_x64_5.4.23.6.zip)
 
+**264 mod files, half the wait: 109 seconds down to 54 in our test.**
+
+In four Ravenfield EA41 runs with the same 264 RFC files and four loading threads, mod content averaged 108.6 seconds with caching off and 54.0 seconds with a ready cache (off, on, on, off). Both cache-enabled runs hit 261 of the 264 files. That saved about 55 seconds per repeat load on this setup. The timer covers mod content only, not the entire startup.
+
 Spend less time unpacking the same mods on repeat launches. At the main menu, the plugin makes local LZ4 copies of eligible UnityFS .rfc bundles. On later launches it checks the source and cache file metadata and the Unity version before using a copy. Missing or changed entries load from the original and can be rebuilt. The plugin leaves your Workshop files and game assemblies intact.
 
 **The first launch still loads the originals.** Building the cache uses extra storage, CPU time and disk bandwidth. Results depend on your drive, mods and their compression. This targets startup loading only. It does not speed up Steam downloads or increase in-game FPS.
